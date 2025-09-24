@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>阻止捕获阶段示例</title>
+    <style>
+      .container {
+        padding: 50px;
+        background: #f0f0f0;
+      }
+      .button {
+        padding: 20px;
+        background: #0078d7;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        display: inline-block;
+      }
+      #container {
+        padding: 20px;
+        background-color: pink;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <div id="button">button</div>
+    </div>
+
+    <script>
+      document.addEventListener(
+        'click',
+        () => {
+          console.log('📊 全局冒泡埋点')
+        },
+        true
+      )
+      container.addEventListener(
+        'click',
+        (e) => {
+          // e.stopPropagation() // 捕获阶段就拦截
+
+          console.log('📊 container')
+        },
+        true
+      ) // 捕获阶段
+
+      button.addEventListener(
+        'click',
+        (e) => {
+          console.log('❌ 阻止捕获')
+          e.stopPropagation() // 捕获阶段就拦截
+        }
+        // true
+      ) // 捕获阶段
+    </script>
+  </body>
+</html>

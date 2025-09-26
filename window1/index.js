@@ -1,27 +1,90 @@
+const Simplemde = require('../node_modules/simplemde/dist/simplemde.min.js')
 const { ipcRenderer } = require('electron')
-const uploadBtn = document.querySelector('#upload-button')
-const fileInput = document.getElementById('file-input')
-uploadBtn.addEventListener('click', () => {
-  const file = fileInput.files[0]
-  if (file) {
-    const xhr = new XMLHttpRequest()
-    const formData = new FormData()
-    formData.append('file', file, file.name)
-    xhr.open('POST', 'http://localhost:3000/upload', true)
-    xhr.upload.onprogress = function (event) {
-      if (event.lengthComputable) {
-        const percent = event.loaded / event.total
-        ipcRenderer.send('update-progress', percent)
-      }
-    }
-    xhr.onload = function () {
-      if (xhr.status === 200) {
-        alert('上传操作完毕')
-        ipcRenderer.send('update-progress', -1)
-      } else {
-        console.error(xhr.status)
-      }
-    }
-    xhr.send(formData)
+const editor = new Simplemde({
+  element: document.getElementById('editor'),
+})
+
+ipcRenderer.on('load', (_, content) => {
+  if (content) {
+    editor.value(content)
   }
+})
+
+ipcRenderer.on('format', (_, type) => {
+  switch (arg) {
+    case 'toggle-bold': {
+      editor.toggleBold()
+      break
+    }
+    case 'toggle-italic': {
+      editor.toggleItalic()
+      break
+    }
+    case 'titleLevelOne': {
+      editor.toggleHeading1()
+      break
+    }
+    case 'titleLevelTwo': {
+      editor.toggleHeading2()
+      break
+    }
+    case 'titleLevelThree': {
+      editor.toggleHeading3()
+      break
+    }
+    case 'titleLevelFour': {
+      editor.toggleHeading4()
+      break
+    }
+    case 'titleLevelFive': {
+      editor.toggleHeading5()
+      break
+    }
+    case 'titleLevelSix': {
+      editor.toggleHeading6()
+      break
+    }
+    case 'toggle-ordered-list': {
+      editor.toggleOrderedList()
+      break
+    }
+    case 'toggle-unordered-list': {
+      editor.toggleUnorderedList()
+      break
+    }
+    case 'toggle-code': {
+      editor.toggleCodeBlock()
+      break
+    }
+    case 'toggle-quote': {
+      editor.toggleBlockquote()
+      break
+    }
+    case 'toggle-link': {
+      editor.drawLink()
+      break
+    }
+  }
+})
+
+const body = document.querySelector('body')
+
+body.addEventListener('drop', (event) => {
+  event.preventDefault()
+  event.stopPropagation()
+
+  if (event.dataTransfer.items) {
+    for (let item of event.dataTransfer.items) {
+      if (item.kind === 'file') {
+        const file = item.getAsFile()
+        const reader = new FileReader()
+        reader.readAsText(file)
+        reader.onload = (e) => {
+          const content = e.target.result
+          editor.value(content)
+        }
+      }
+    }
+  }
+  return false
 })

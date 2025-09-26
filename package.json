@@ -1,17 +1,25 @@
 {
-  "name": "electron",
+  "name": "markdown",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
-    "start": "electron .",
+    "start": "NODE_ENV=production electron .",
+    "dev": "nodemon --exec NODE_ENV=development electron . --watch ./ --ext.js",
     "test": "echo \"Error: nonpm  test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "electron": "^38.1.0"
+    "dexie": "^4.2.0",
+    "electron": "^38.1.0",
+    "electron-store": "^10.1.0",
+    "simplemde": "^1.11.2"
+  },
+  "devDependencies": {
+    "electron-reload": "^2.0.0-alpha.1",
+    "nodemon": "^3.1.10"
   }
 }

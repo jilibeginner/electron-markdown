@@ -1,30 +1,20 @@
-const { app, BrowserWindow, ipcMain, dialog } = require('electron')
-const path = require('path')
-let win = null // 窗口实例
-let tray = null // 托盘实例
-let width = 800
-let height = 600
+const { app, BrowserWindow } = require('electron')
+require('electron-reload')(__dirname)
+require('./menu')
 
-/**
- * 创建新窗口的函数
- * 使用BrowserWindow模块创建一个应用窗口
- */
 const createWindow = () => {
-  win = new BrowserWindow({
-    width,
-    height,
+  const win = new BrowserWindow({
+    width: 1200,
+    height: 1000,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
     },
   })
-  win.loadFile('window1/index.html')
+  return win
 }
 
 app.whenReady().then(() => {
-  createWindow()
-})
-
-ipcMain.on('update-progress', (_, progress) => {
-  win.setProgressBar(progress)
+  const win = createWindow()
+  win.loadFile('./window1/index.html')
 })
